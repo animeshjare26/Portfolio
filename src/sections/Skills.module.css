@@ -1,0 +1,93 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+    margin-top: 40px;
+    perspective: 2000px; /* Essential for 3D effect */
+}
+
+.card {
+    background: var(--bg-card);
+    padding: 32px;
+    border-radius: 16px;
+    border: 1px solid var(--border-light);
+    transition: transform 0.1s ease-out; /* Super snappy 3D response */
+    transform-style: preserve-3d;
+    position: relative;
+    overflow: hidden;
+    /* Removed default hover transform to let JS handle it */
+}
+
+.cardGlow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.1) 0%, transparent 60%);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card:hover .cardGlow {
+    opacity: 1;
+}
+
+.card:hover {
+    border-color: var(--accent-primary);
+    box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+}
+
+.categoryTitle {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    border-bottom: 2px solid var(--border-light);
+    padding-bottom: 12px;
+    position: relative;
+    z-index: 1;
+    transform: translateZ(20px); /* 3D pop */
+}
+
+.skillList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+    transform: translateZ(30px); /* More 3D pop */
+}
+
+.pill {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 8px; /* More 'tech' than 'pill' */
+    font-size: 0.95rem;
+    display: flex; /* Align icon */
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    font-family: var(--font-mono);
+}
+
+.icon {
+    font-size: 1.1em;
+    color: var(--accent-primary);
+}
+
+.pill:hover {
+    color: white;
+    background: var(--accent-primary);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(59, 130, 246, 0.4);
+}
+
+.pill:hover .icon {
+    color: white;
+}

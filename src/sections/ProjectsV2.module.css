@@ -1,0 +1,328 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 32px;
+}
+
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 32px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 400px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Springy transition */
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Gradient Border Effect via Pseudo-element (Spotlight) */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    padding: 2px; /* Border width */
+    background: radial-gradient(
+        800px circle at var(--mouse-x) var(--mouse-y), 
+        var(--accent-primary),
+        transparent 40%
+    );
+    -webkit-mask: 
+       linear-gradient(#fff 0 0) content-box, 
+       linear-gradient(#fff 0 0);
+    mask: 
+       linear-gradient(#fff 0 0) content-box, 
+       linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+}
+
+/* Inner Spotlight Glow (Optional, fits "Move as per cursor") */
+.spotlight {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        600px circle at var(--mouse-x) var(--mouse-y), 
+        rgba(59, 130, 246, 0.1),
+        transparent 40%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.card:hover::before,
+.card:hover .spotlight {
+    opacity: 1;
+}
+
+/* Internal Elements Glow on Hover */
+.card:hover .cardTitle {
+    color: var(--accent-primary);
+    transition: color 0.3s ease;
+}
+
+.cardHeader {
+    margin-bottom: 24px;
+}
+
+.cardTitle {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.cardSubtitle {
+    color: var(--accent-primary);
+    font-size: 0.95rem;
+    font-family: var(--font-mono);
+    font-weight: 500;
+}
+
+/* Impact Section */
+.cardBody {
+    flex-grow: 1;
+    margin-bottom: 24px;
+}
+
+.impactHeader {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.impactList {
+    list-style: none;
+    padding: 0;
+}
+
+.impactList li {
+    display: flex;
+    gap: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.checkIcon {
+    color: var(--accent-secondary);
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+/* Footer & Tech */
+.cardFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-light);
+}
+
+.techTags {
+    display: flex;
+    gap: 6px;
+}
+
+.tag {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+}
+
+.viewBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: var(--transition-fast);
+}
+
+.card:hover .viewBtn {
+    color: var(--accent-primary);
+    transform: translateX(4px);
+}
+
+/* Modal Overlay */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85); /* Darker backdrop */
+    backdrop-filter: blur(12px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.modal {
+    background: var(--bg-secondary);
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 16px;
+    padding: 40px;
+    position: relative;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+.closeBtn {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: transparent;
+    color: var(--text-tertiary);
+    padding: 8px;
+    border-radius: 50%;
+    transition: var(--transition-fast);
+}
+
+.closeBtn:hover {
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+}
+
+.modalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.modalTitle {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    color: var(--text-primary);
+}
+
+.links {
+    display: flex;
+    gap: 16px;
+}
+
+.links a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-primary);
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    border: 1px solid var(--border-light);
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: var(--transition-fast);
+}
+
+.links a:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-primary);
+}
+
+.modalDescription {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 32px;
+    font-size: 1.1rem;
+}
+
+/* Architecture Section */
+.architectureSection {
+    background: var(--bg-card);
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 32px;
+    border-left: 3px solid var(--accent-primary);
+    background: linear-gradient(90deg, var(--bg-card) 0%, transparent 100%);
+}
+
+.architectureSection h3, .highlights h3, .fullTech h3 {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+}
+
+.archGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.label {
+    display: block;
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+    margin-bottom: 4px;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.value {
+    color: var(--text-primary);
+    font-weight: 500;
+    font-size: 1.05rem;
+}
+
+.highlights {
+    margin-bottom: 32px;
+}
+
+.highlights ul {
+    list-style: disc;
+    padding-left: 20px;
+    color: var(--text-secondary);
+}
+
+.highlights li {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.techList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    .archGrid {
+        grid-template-columns: 1fr;
+    }
+}

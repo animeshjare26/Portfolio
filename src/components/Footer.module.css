@@ -1,0 +1,12 @@
+.footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-tertiary);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.small {
+    margin-top: 8px;
+    font-size: 0.75rem;
+}

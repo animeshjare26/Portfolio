@@ -1,0 +1,42 @@
+.cursorRing {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border: 2px solid rgba(59, 130, 246, 0.3);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    /* No transition here - handled by Framer Motion springs */
+    mix-blend-mode: difference;
+}
+
+.cursorDot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background-color: #3b82f6;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    mix-blend-mode: difference;
+}
+
+/* Hide native cursor globally */
+:global(html), :global(body) {
+    cursor: none !important;
+}
+
+:global(a), :global(button), :global([role="button"]) {
+    cursor: none !important;
+}
+
+@media (max-width: 768px) {
+    .cursorRing, .cursorDot {
+        display: none;
+    }
+    :global(html), :global(body) {
+        cursor: auto !important;
+    }
+}
